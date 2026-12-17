@@ -1,0 +1,6 @@
+model,LOPO_acc,LOPO_macroF1,per_person_mean,ci_lo,ci_hi,worst_acc,worst_person,person_std,spearman_bend,spearman_p
+SoftVote_LR_SVM_v2,0.9437,0.9442,0.9431,0.9075,0.9717,0.75,Riman,0.0733,0.496,0.0307
+LogReg_v1_raw,0.9429,0.9433,0.9423,0.9102,0.9675,0.77,Riman,0.0657,0.424,0.0708
+LogReg_v2,0.9413,0.942,0.9407,0.9039,0.9699,0.74,Riman,0.0753,0.499,0.0297
+ExtraTrees_v2,0.9377,0.9378,0.9371,0.9014,0.9659,0.735,Riman,0.0729,0.466,0.0442
+RBF_SVM_v2,0.9364,0.937,0.9357,0.901,0.9652,0.75,rupa,0.0729,0.354,0.1372
