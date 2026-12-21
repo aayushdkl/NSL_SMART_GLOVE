@@ -130,16 +130,6 @@ dataset/aap/Swastika/S08_sample_007.csv,Swastika,aap,aap
 dataset/aap/Swastika/S08_sample_008.csv,Swastika,aap,aap
 dataset/aap/Swastika/S08_sample_009.csv,Swastika,aap,aap
 dataset/aap/Swastika/S08_sample_010.csv,Swastika,aap,aap
-dataset/aap/Yogesh/S12_sample_001.csv,Yogesh,aap,aap
-dataset/aap/Yogesh/S12_sample_002.csv,Yogesh,aap,aap
-dataset/aap/Yogesh/S12_sample_003.csv,Yogesh,aap,aap
-dataset/aap/Yogesh/S12_sample_004.csv,Yogesh,aap,aap
-dataset/aap/Yogesh/S12_sample_005.csv,Yogesh,aap,aap
-dataset/aap/Yogesh/S12_sample_006.csv,Yogesh,aap,aap
-dataset/aap/Yogesh/S12_sample_007.csv,Yogesh,aap,aap
-dataset/aap/Yogesh/S12_sample_008.csv,Yogesh,aap,aap
-dataset/aap/Yogesh/S12_sample_009.csv,Yogesh,aap,aap
-dataset/aap/Yogesh/S12_sample_010.csv,Yogesh,aap,aap
 dataset/aap/aayush/S01_sample_001.csv,aayush,aap,aap
 dataset/aap/aayush/S01_sample_002.csv,aayush,aap,aap
 dataset/aap/aayush/S01_sample_003.csv,aayush,aap,aap
@@ -242,7 +232,7 @@ dataset/bakulla/Dipesh/S06_sample_013.csv,Dipesh,bakulla,bakulla
 dataset/bakulla/Dipesh/S06_sample_014.csv,Dipesh,bakulla,bakulla
 dataset/bakulla/Dipesh/S06_sample_015.csv,Dipesh,bakulla,javelinthrow
 dataset/bakulla/Dipesh/S06_sample_016.csv,Dipesh,bakulla,buwa
-dataset/bakulla/Dipesh/S06_sample_017.csv,Dipesh,bakulla,javelinthrow
+dataset/bakulla/Dipesh/S06_sample_017.csv,Dipesh,bakulla,aap
 dataset/bakulla/Dipesh/S06_sample_018.csv,Dipesh,bakulla,javelinthrow
 dataset/bakulla/Dipesh/S06_sample_019.csv,Dipesh,bakulla,javelinthrow
 dataset/bakulla/Krishna/S15_sample_001.csv,Krishna,bakulla,bakulla
@@ -923,7 +913,7 @@ dataset/buwa/Pujan/S07_sample_008.csv,Pujan,buwa,buwa
 dataset/buwa/Pujan/S07_sample_009.csv,Pujan,buwa,buwa
 dataset/buwa/Pujan/S07_sample_010.csv,Pujan,buwa,buwa
 dataset/buwa/Riman/S14_sample_001.csv,Riman,buwa,buwa
-dataset/buwa/Riman/S14_sample_002.csv,Riman,buwa,aap
+dataset/buwa/Riman/S14_sample_002.csv,Riman,buwa,baliyo
 dataset/buwa/Riman/S14_sample_003.csv,Riman,buwa,khanchhu
 dataset/buwa/Riman/S14_sample_004.csv,Riman,buwa,khanchhu
 dataset/buwa/Riman/S14_sample_005.csv,Riman,buwa,khanchhu
@@ -1262,7 +1252,6 @@ dataset/hariyo/Mashiha/S10_sample_006.csv,Mashiha,hariyo,hariyo
 dataset/hariyo/Mashiha/S10_sample_007.csv,Mashiha,hariyo,hariyo
 dataset/hariyo/Mashiha/S10_sample_008.csv,Mashiha,hariyo,hariyo
 dataset/hariyo/Mashiha/S10_sample_009.csv,Mashiha,hariyo,hariyo
-dataset/hariyo/Mashiha/S10_sample_011.csv,Mashiha,hariyo,hariyo
 dataset/hariyo/Nigah/S05_sample_001.csv,Nigah,hariyo,hariyo
 dataset/hariyo/Nigah/S05_sample_002.csv,Nigah,hariyo,hariyo
 dataset/hariyo/Nigah/S05_sample_003.csv,Nigah,hariyo,hariyo
@@ -1432,7 +1421,7 @@ dataset/idle/Biraj/S09_sample_006.csv,Biraj,idle,idle
 dataset/idle/Biraj/S09_sample_007.csv,Biraj,idle,idle
 dataset/idle/Biraj/S09_sample_008.csv,Biraj,idle,ma
 dataset/idle/Biraj/S09_sample_009.csv,Biraj,idle,ma
-dataset/idle/Biraj/S09_sample_010.csv,Biraj,idle,idle
+dataset/idle/Biraj/S09_sample_010.csv,Biraj,idle,ma
 dataset/idle/Dipesh/S06_sample_001.csv,Dipesh,idle,idle
 dataset/idle/Dipesh/S06_sample_002.csv,Dipesh,idle,idle
 dataset/idle/Dipesh/S06_sample_003.csv,Dipesh,idle,idle
@@ -2373,7 +2362,7 @@ dataset/jha/samridhi/S19_sample_005.csv,samridhi,jha,jha
 dataset/jha/samridhi/S19_sample_006.csv,samridhi,jha,jha
 dataset/jha/samridhi/S19_sample_007.csv,samridhi,jha,jha
 dataset/jha/samridhi/S19_sample_008.csv,samridhi,jha,jha
-dataset/jha/samridhi/S19_sample_009.csv,samridhi,jha,jha
+dataset/jha/samridhi/S19_sample_009.csv,samridhi,jha,buwa
 dataset/jha/samridhi/S19_sample_010.csv,samridhi,jha,jha
 dataset/jha/subham/S17_sample_001.csv,subham,jha,jha
 dataset/jha/subham/S17_sample_002.csv,subham,jha,jha
@@ -2530,7 +2519,7 @@ dataset/ka/Swastika/S08_sample_008.csv,Swastika,ka,ka
 dataset/ka/Swastika/S08_sample_009.csv,Swastika,ka,ka
 dataset/ka/Swastika/S08_sample_010.csv,Swastika,ka,ka
 dataset/ka/Yogesh/S12_sample_001.csv,Yogesh,ka,ka
-dataset/ka/Yogesh/S12_sample_002.csv,Yogesh,ka,ka
+dataset/ka/Yogesh/S12_sample_002.csv,Yogesh,ka,ma
 dataset/ka/Yogesh/S12_sample_003.csv,Yogesh,ka,ka
 dataset/ka/Yogesh/S12_sample_004.csv,Yogesh,ka,ka
 dataset/ka/Yogesh/S12_sample_005.csv,Yogesh,ka,ka
@@ -2564,7 +2553,7 @@ dataset/ka/rupa/S16_sample_002.csv,rupa,ka,cha
 dataset/ka/rupa/S16_sample_003.csv,rupa,ka,khanchhu
 dataset/ka/rupa/S16_sample_004.csv,rupa,ka,khanchhu
 dataset/ka/rupa/S16_sample_005.csv,rupa,ka,cha
-dataset/ka/rupa/S16_sample_006.csv,rupa,ka,cha
+dataset/ka/rupa/S16_sample_006.csv,rupa,ka,khanchhu
 dataset/ka/rupa/S16_sample_007.csv,rupa,ka,cha
 dataset/ka/rupa/S16_sample_008.csv,rupa,ka,cha
 dataset/ka/rupa/S16_sample_009.csv,rupa,ka,khanchhu
@@ -2744,7 +2733,7 @@ dataset/karuwa/abishek/S18_sample_003.csv,abishek,karuwa,karuwa
 dataset/karuwa/abishek/S18_sample_004.csv,abishek,karuwa,karuwa
 dataset/karuwa/abishek/S18_sample_005.csv,abishek,karuwa,karuwa
 dataset/karuwa/abishek/S18_sample_006.csv,abishek,karuwa,karuwa
-dataset/karuwa/abishek/S18_sample_007.csv,abishek,karuwa,ja
+dataset/karuwa/abishek/S18_sample_007.csv,abishek,karuwa,karuwa
 dataset/karuwa/abishek/S18_sample_008.csv,abishek,karuwa,karuwa
 dataset/karuwa/abishek/S18_sample_009.csv,abishek,karuwa,karuwa
 dataset/karuwa/abishek/S18_sample_010.csv,abishek,karuwa,karuwa
@@ -2764,7 +2753,7 @@ dataset/karuwa/rupa/S16_sample_003.csv,rupa,karuwa,karuwa
 dataset/karuwa/rupa/S16_sample_004.csv,rupa,karuwa,karuwa
 dataset/karuwa/rupa/S16_sample_005.csv,rupa,karuwa,karuwa
 dataset/karuwa/rupa/S16_sample_006.csv,rupa,karuwa,karuwa
-dataset/karuwa/rupa/S16_sample_007.csv,rupa,karuwa,karuwa
+dataset/karuwa/rupa/S16_sample_007.csv,rupa,karuwa,buwa
 dataset/karuwa/rupa/S16_sample_008.csv,rupa,karuwa,karuwa
 dataset/karuwa/rupa/S16_sample_009.csv,rupa,karuwa,karuwa
 dataset/karuwa/rupa/S16_sample_010.csv,rupa,karuwa,karuwa
@@ -2805,7 +2794,7 @@ dataset/khanchhu/Biraj/S09_sample_004.csv,Biraj,khanchhu,khanchhu
 dataset/khanchhu/Biraj/S09_sample_005.csv,Biraj,khanchhu,khanchhu
 dataset/khanchhu/Biraj/S09_sample_006.csv,Biraj,khanchhu,khanchhu
 dataset/khanchhu/Biraj/S09_sample_007.csv,Biraj,khanchhu,khanchhu
-dataset/khanchhu/Biraj/S09_sample_008.csv,Biraj,khanchhu,khanchhu
+dataset/khanchhu/Biraj/S09_sample_008.csv,Biraj,khanchhu,ka
 dataset/khanchhu/Biraj/S09_sample_010.csv,Biraj,khanchhu,ka
 dataset/khanchhu/Biraj/S09_sample_011.csv,Biraj,khanchhu,ma
 dataset/khanchhu/Dipesh/S06_sample_001.csv,Dipesh,khanchhu,khanchhu
@@ -2842,7 +2831,7 @@ dataset/khanchhu/Nigah/S05_sample_001.csv,Nigah,khanchhu,khanchhu
 dataset/khanchhu/Nigah/S05_sample_002.csv,Nigah,khanchhu,khanchhu
 dataset/khanchhu/Nigah/S05_sample_003.csv,Nigah,khanchhu,khanchhu
 dataset/khanchhu/Nigah/S05_sample_004.csv,Nigah,khanchhu,khanchhu
-dataset/khanchhu/Nigah/S05_sample_005.csv,Nigah,khanchhu,khanchhu
+dataset/khanchhu/Nigah/S05_sample_005.csv,Nigah,khanchhu,khusi
 dataset/khanchhu/Nigah/S05_sample_006.csv,Nigah,khanchhu,khanchhu
 dataset/khanchhu/Nigah/S05_sample_007.csv,Nigah,khanchhu,khanchhu
 dataset/khanchhu/Nigah/S05_sample_008.csv,Nigah,khanchhu,khanchhu
@@ -2880,7 +2869,6 @@ dataset/khanchhu/Pratik/S03_sample_009.csv,Pratik,khanchhu,khanchhu
 dataset/khanchhu/Pratik/S03_sample_010.csv,Pratik,khanchhu,khanchhu
 dataset/khanchhu/Pujan/S07_sample_001.csv,Pujan,khanchhu,khanchhu
 dataset/khanchhu/Pujan/S07_sample_002.csv,Pujan,khanchhu,khanchhu
-dataset/khanchhu/Pujan/S07_sample_003.csv,Pujan,khanchhu,khusi
 dataset/khanchhu/Pujan/S07_sample_004.csv,Pujan,khanchhu,khanchhu
 dataset/khanchhu/Pujan/S07_sample_005.csv,Pujan,khanchhu,khanchhu
 dataset/khanchhu/Pujan/S07_sample_006.csv,Pujan,khanchhu,khanchhu
@@ -3413,7 +3401,7 @@ dataset/pahad/Biraj/S09_sample_002.csv,Biraj,pahad,idle
 dataset/pahad/Biraj/S09_sample_003.csv,Biraj,pahad,idle
 dataset/pahad/Biraj/S09_sample_004.csv,Biraj,pahad,idle
 dataset/pahad/Biraj/S09_sample_005.csv,Biraj,pahad,idle
-dataset/pahad/Biraj/S09_sample_007.csv,Biraj,pahad,pahad
+dataset/pahad/Biraj/S09_sample_007.csv,Biraj,pahad,idle
 dataset/pahad/Biraj/S09_sample_008.csv,Biraj,pahad,pahad
 dataset/pahad/Biraj/S09_sample_009.csv,Biraj,pahad,idle
 dataset/pahad/Biraj/S09_sample_010.csv,Biraj,pahad,idle
@@ -3458,7 +3446,7 @@ dataset/pahad/Nigah/S05_sample_006.csv,Nigah,pahad,pahad
 dataset/pahad/Nigah/S05_sample_007.csv,Nigah,pahad,pahad
 dataset/pahad/Nigah/S05_sample_008.csv,Nigah,pahad,aap
 dataset/pahad/Nigah/S05_sample_009.csv,Nigah,pahad,pahad
-dataset/pahad/Nigah/S05_sample_010.csv,Nigah,pahad,baliyo
+dataset/pahad/Nigah/S05_sample_010.csv,Nigah,pahad,bakulla
 dataset/pahad/Niroj/S04_sample_001.csv,Niroj,pahad,pahad
 dataset/pahad/Niroj/S04_sample_002.csv,Niroj,pahad,pahad
 dataset/pahad/Niroj/S04_sample_003.csv,Niroj,pahad,pahad
@@ -3973,8 +3961,8 @@ dataset/teeto/ashim/S20_sample_008.csv,ashim,teeto,teeto
 dataset/teeto/ashim/S20_sample_009.csv,ashim,teeto,teeto
 dataset/teeto/ashim/S20_sample_010.csv,ashim,teeto,teeto
 dataset/teeto/rupa/S16_sample_001.csv,rupa,teeto,teeto
-dataset/teeto/rupa/S16_sample_002.csv,rupa,teeto,khanchhu
-dataset/teeto/rupa/S16_sample_003.csv,rupa,teeto,khanchhu
+dataset/teeto/rupa/S16_sample_002.csv,rupa,teeto,teeto
+dataset/teeto/rupa/S16_sample_003.csv,rupa,teeto,teeto
 dataset/teeto/rupa/S16_sample_004.csv,rupa,teeto,khanchhu
 dataset/teeto/rupa/S16_sample_005.csv,rupa,teeto,khanchhu
 dataset/teeto/rupa/S16_sample_006.csv,rupa,teeto,teeto

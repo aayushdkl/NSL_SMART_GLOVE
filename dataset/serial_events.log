@@ -595,3 +595,70 @@
 2026-12-15T13:42:50  cal step 2 REJECTED (1): middle: gyroLsb=32.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=25.1,-85.6,-140.7,139.3,-22.0;gyroLsb=16.4,16.4,32.8,16.4,16.4,16.4
 2026-12-15T13:43:13  session 20261215_134313 subject S02 fw glove-fw-2
 2026-12-15T13:44:39  z: HEALTH_FAIL:middle(0.69g)
+2026-12-21T10:33:33  connected /dev/ttyUSB0
+2026-12-21T10:33:51  cal step 1 timed out (1/2)
+2026-12-21T10:34:06  cal step 1 timed out (2/2)
+2026-12-21T10:34:06  link error: LinkLost: calibration step 1 timed out 2 times
+2026-12-21T10:34:08  connected /dev/ttyUSB0
+2026-12-21T10:34:35  cal step 1 timed out (1/2)
+2026-12-21T10:36:33  cal step 1 timed out (2/2)
+2026-12-21T10:36:33  link error: LinkLost: calibration step 1 timed out 2 times
+2026-12-21T10:36:35  connected /dev/ttyUSB0
+2026-12-21T10:36:48  cal step 1 timed out (1/2)
+2026-12-21T10:37:36  cal step 2 REJECTED (1): middle: gyroLsb=11.7 (want 16.4, the +/-2000 dps range); index: gyroLsb=10 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=10 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=8.4,71.9,1.1,105.7,20.5;gyroLsb=16.4,16.4,11.7,10.0,10.0,16.4
+2026-12-21T10:37:47  cal step 2 REJECTED (2): pinky: gyroLsb=12.1 (want 16.4, the +/-2000 dps range); index: gyroLsb=10.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=11.2,75.5,3.5,105.5,19.1;gyroLsb=12.1,16.4,16.4,10.8,16.4,16.4
+2026-12-21T10:37:57  cal step 2 REJECTED (3): ring: gyroLsb=10.4 (want 16.4, the +/-2000 dps range); middle: gyroLsb=11 (want 16.4, the +/-2000 dps range); index: gyroLsb=10.2 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=7.1,69.9,-5.4,96.4,19.6;gyroLsb=16.4,10.4,11.0,10.2,16.4,16.4
+2026-12-21T10:38:07  cal step 2 REJECTED (1): ring: gyroLsb=10.4 (want 16.4, the +/-2000 dps range); middle: gyroLsb=11 (want 16.4, the +/-2000 dps range); index: gyroLsb=10.2 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=18.9,82.4,11.0,115.2,26.8;gyroLsb=16.4,10.4,11.0,10.2,16.4,16.4
+2026-12-21T10:38:17  cal step 2 REJECTED (2): ring: gyroLsb=10 (want 16.4, the +/-2000 dps range); middle: gyroLsb=11 (want 16.4, the +/-2000 dps range); index: gyroLsb=10 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=16.6,76.0,4.9,110.2,24.7;gyroLsb=16.4,10.0,11.0,10.0,16.4,16.4
+2026-12-21T10:38:27  cal step 2 REJECTED (3): pinky: gyroLsb=10.9 (want 16.4, the +/-2000 dps range); middle: gyroLsb=11 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=10 (want 16.4, the +/-2000 dps range); wrist: gyroLsb=11.9 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=17.3,79.4,4.3,98.0,20.9;gyroLsb=10.9,16.4,11.0,16.4,10.0,11.9
+2026-12-21T10:38:42  cal step 2 REJECTED (1): index: gyroLsb=10.4 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=11.2 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=15.5,75.9,1.6,98.1,23.1;gyroLsb=16.4,16.4,16.4,10.4,11.2,16.4
+2026-12-21T10:39:07  session 20261221_103907 subject S21 fw glove-fw-2
+2026-12-21T11:00:44  non-CSV line while recording: 'WARN:I2C_FAIL,pinky,10'
+2026-12-21T11:04:44  session 20261221_110444 subject S21 fw glove-fw-2
+2026-12-21T11:07:10  session 20261221_110710 subject S22 fw glove-fw-2
+2026-12-21T11:07:38  z: HEALTH_FAIL:calibration steps 1, 2 and 4 must pass first
+2026-12-21T11:07:40  z: HEALTH_FAIL:calibration steps 1, 2 and 4 must pass first
+2026-12-21T11:07:42  z: HEALTH_FAIL:calibration steps 1, 2 and 4 must pass first
+2026-12-21T11:07:42  hardware fault: re-zero health check failed 3 times
+2026-12-21T11:08:15  session 20261221_110815 subject S22 fw glove-fw-2
+2026-12-21T11:11:50  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-21T11:12:04  diagnostics requested
+2026-12-21T11:14:25  diagnostics requested
+2026-12-21T11:18:43  session 20261221_111843 subject S23 fw glove-fw-2
+2026-12-21T11:21:28  z: HEALTH_FAIL:thumb(0.69g)
+2026-12-21T11:23:33  z: HEALTH_FAIL:thumb(1.22g)
+2026-12-21T11:24:54  link error: error: (5, 'Input/output error')
+2026-12-21T11:24:57  connected /dev/ttyUSB0
+2026-12-21T11:25:23  cal step 2 REJECTED (1): index: gyroLsb=10 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=101.6,107.1,145.7,130.8,-44.8;gyroLsb=16.4,16.4,16.4,10.0,16.4,16.4
+2026-12-21T11:25:33  cal step 2 REJECTED (2): pinky: gyroLsb=10.6 (want 16.4, the +/-2000 dps range); middle: gyroLsb=11 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=32.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=98.2,107.2,146.5,127.1,-47.5;gyroLsb=10.6,16.4,11.0,16.4,32.8,16.4
+2026-12-21T11:25:42  cal step 2 REJECTED (3): middle: gyroLsb=12.1 (want 16.4, the +/-2000 dps range); index: gyroLsb=10.2 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=32.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=103.5,109.6,147.3,128.6,-50.5;gyroLsb=16.4,16.4,12.1,10.2,32.8,16.4
+2026-12-21T11:25:53  cal step 2 REJECTED (1): ring: gyroLsb=21.9 (want 16.4, the +/-2000 dps range); middle: gyroLsb=32.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=102.3,109.1,146.8,129.5,-43.7;gyroLsb=16.4,21.9,32.8,16.4,16.4,16.4
+2026-12-21T11:26:05  cal step 2 REJECTED (2): ring: gyroLsb=21 (want 16.4, the +/-2000 dps range); middle: gyroLsb=44.6 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=10 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=104.1,110.2,148.4,128.5,-49.6;gyroLsb=16.4,21.0,44.6,16.4,10.0,16.4
+2026-12-21T11:26:16  cal step 2 REJECTED (3): pinky: gyroLsb=10.7 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=103.9,111.8,151.0,133.0,-53.7;gyroLsb=10.7,16.4,16.4,16.4,16.4,16.4
+2026-12-21T11:26:27  cal step 2 REJECTED (1): pinky: gyroLsb=21.4 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=108.8,117.1,156.0,137.8,-49.2;gyroLsb=21.4,16.4,16.4,16.4,16.4,16.4
+2026-12-21T11:26:41  cal step 2 REJECTED (2): pinky: gyroLsb=11.9 (want 16.4, the +/-2000 dps range); index: gyroLsb=65.5 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=101.7,108.1,147.7,130.5,-51.3;gyroLsb=11.9,16.4,16.4,65.5,16.4,16.4
+2026-12-21T11:27:12  session 20261221_112712 subject S23 fw glove-fw-2
+2026-12-21T11:29:44  link error: SerialException: device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+2026-12-21T11:29:48  connected /dev/ttyUSB0
+2026-12-21T11:30:07  cal step 1 timed out (1/2)
+2026-12-21T11:30:21  cal step 1 timed out (2/2)
+2026-12-21T11:30:21  link error: LinkLost: calibration step 1 timed out 2 times
+2026-12-21T11:30:23  connected /dev/ttyUSB0
+2026-12-21T11:30:40  cal step 1 timed out (1/2)
+2026-12-21T11:30:55  cal step 1 timed out (2/2)
+2026-12-21T11:30:55  link error: LinkLost: calibration step 1 timed out 2 times
+2026-12-21T11:30:57  connected /dev/ttyUSB0
+2026-12-21T11:31:19  link error: error: (5, 'Input/output error')
+2026-12-21T11:31:21  connected /dev/ttyUSB1
+2026-12-21T11:31:56  session 20261221_113156 subject S23 fw glove-fw-2
+2026-12-21T11:31:57  diagnostics requested
+2026-12-21T11:32:08  z: HEALTH_FAIL:index(0.62g) thumb(0.83g)
+2026-12-21T11:34:25  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-21T11:34:30  diagnostics requested
+2026-12-21T11:35:01  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-21T11:35:09  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-21T11:35:17  z: HEALTH_FAIL:pinky(1.21g) middle(0.53g) index(0.53g) thumb(0.76g)
+2026-12-21T11:44:14  cal step 2 REJECTED (1): thumb: gyroLsb=12.3 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=49.5,-46.0,-6.1,-129.7,17.7;gyroLsb=16.4,16.4,16.4,16.4,12.3,16.4
+2026-12-21T11:44:24  cal step 2 REJECTED (2): thumb: gyroLsb=12.2 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=52.9,-45.7,-9.5,-136.4,6.6;gyroLsb=16.4,16.4,16.4,16.4,12.2,16.4
+2026-12-21T11:44:50  session 20261221_114450 subject S22 fw glove-fw-2
+2026-12-21T11:45:23  non-CSV line while recording: 'WARN:FS_FIXED,wrist'

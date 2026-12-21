@@ -41,7 +41,7 @@ except ImportError:  # not Linux/macOS
     _TERMIOS_ERRORS = ()
 
 # --- CONFIG ---
-PORT = "/dev/ttyUSB0"   # falls back to any ttyUSB*/ttyACM*
+PORT = "/dev/ttyUSB1"   # falls back to any ttyUSB*/ttyACM*
 BAUD = 115200
 SAMPLE_RATE_HZ = 50
 RECORD_SECONDS = 3.0

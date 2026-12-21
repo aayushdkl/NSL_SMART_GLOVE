@@ -398,17 +398,58 @@ def run_diagnostics(ser):
 # =========================================================
 # Inference Helpers
 # =========================================================
+def _resolve_class_names(model_classes, bundle_classes):
+    """Map integer class IDs via bundle['classes'] if needed; keep strings as-is."""
+    arr = np.asarray(model_classes)
+    if np.issubdtype(arr.dtype, np.integer) and bundle_classes is not None:
+        return [str(bundle_classes[int(c)]) for c in arr]
+    return [str(c) for c in arr]
+
+
 def predict_window(bundle, window_150x13):
-    feats = extract_features(window_150x13, despike=bundle["despike"]).reshape(1, -1)
+    mode = bundle.get("feature_mode", "v1_raw")
+    feats = extract_features(
+        window_150x13,
+        despike=bundle.get("despike", True),
+        mode=mode,
+    ).reshape(1, -1)
+
+    bundle_classes = bundle.get("classes")
+    blend_models = bundle.get("blend_models")
+    blend_weights = bundle.get("blend_weights")
+
+    if blend_models:
+        weights = blend_weights or [1.0 / len(blend_models)] * len(blend_models)
+        ref_classes = [str(c) for c in bundle_classes]
+        cls_to_idx = {c: i for i, c in enumerate(ref_classes)}
+        probs = np.zeros(len(ref_classes), dtype=np.float64)
+        w_sum = 0.0
+        for m, w in zip(blend_models, weights):
+            p = m.predict_proba(feats)[0]
+            m_names = _resolve_class_names(m.classes_, bundle_classes)
+            for name, val in zip(m_names, p):
+                probs[cls_to_idx[name]] += float(w) * float(val)
+            w_sum += float(w)
+        if w_sum > 0:
+            probs /= w_sum
+        order = np.argsort(probs)[::-1]
+        top3 = [(ref_classes[i], float(probs[i])) for i in order[:3]]
+        return top3[0][0], top3[0][1], top3
+
     model = bundle["model"]
     if hasattr(model, "predict_proba"):
         probs = model.predict_proba(feats)[0]
-        classes = model.classes_
+        class_names = _resolve_class_names(model.classes_, bundle_classes)
         order = np.argsort(probs)[::-1]
-        top3 = [(str(classes[i]), float(probs[i])) for i in order[:3]]
+        top3 = [(class_names[i], float(probs[i])) for i in order[:3]]
         return top3[0][0], top3[0][1], top3
-    pred = str(model.predict(feats)[0])
-    return pred, 1.0, [(pred, 1.0)]
+
+    pred = model.predict(feats)[0]
+    if isinstance(pred, (int, np.integer)) and bundle_classes is not None:
+        pred_lbl = str(bundle_classes[int(pred)])
+    else:
+        pred_lbl = str(pred)
+    return pred_lbl, 1.0, [(pred_lbl, 1.0)]
 
 
 def format_top3(top3):
@@ -608,11 +649,13 @@ def main():
     args = ap.parse_args()
 
     if not os.path.exists(args.model):
-        raise SystemExit(f"Model not found at {args.model}. Run `python3 train_and_benchmark.py` first.")
+        raise SystemExit(f"Model not found at {args.model}. Run `python3 benchmark_refine.py --save-best` first.")
 
     bundle = joblib.load(args.model)
-    print(f"Loaded {bundle['model_name']} | {len(bundle['classes'])} signs | "
-          f"LOPO macro-F1={bundle['lopo_macro_f1']:.3f} | despike={bundle['despike']}")
+    fmode = bundle.get("feature_mode", "v1_raw")
+    blend_tag = f" [blend x{len(bundle['blend_models'])}]" if bundle.get("blend_models") else ""
+    print(f"Loaded {bundle['model_name']}{blend_tag} | {len(bundle['classes'])} signs | "
+          f"mode={fmode} | LOPO macro-F1={bundle['lopo_macro_f1']:.4f} | despike={bundle.get('despike', True)}")
 
     if args.simulate:
         run_simulate(bundle, args.simulate)

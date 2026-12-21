@@ -31,9 +31,16 @@ FINGER_PAIRS = [
     (4, 0, "thumb_pinky"),
 ]
 
-# Guard divisor for scale-invariant finger normalization:
-# lifts low-amplitude hands (15-30% peak fists) toward 1.0 while keeping
-# truly flat open hands (idle / sombar, ~2-6% noise) suppressed.
+# Surgical handshape pairs for v1_plus (targets ka <-> ma and similar finger-ratio pairs)
+V1_PLUS_PAIRS = [
+    (3, 2, "index_minus_mid"),
+    (3, 1, "index_minus_ring"),
+    (3, 0, "index_minus_pinky"),
+    (4, 3, "thumb_minus_index"),
+    (4, 2, "thumb_minus_mid"),
+    (0, 1, "pinky_minus_ring"),
+]
+
 SCALE_FLOOR_PCT = 12.0
 L1_SUM_FLOOR_PCT = 15.0
 
@@ -183,6 +190,27 @@ def _v1_raw_features(X):
     return np.asarray(feats, dtype=np.float64)
 
 
+def _v1_plus_handshape_block(X):
+    """
+    Surgical 14-feature inter-finger geometry block targeting ka <-> ma
+    without bloating dimensionality.
+    """
+    f = np.clip(X[:, :5], 0.0, 100.0)
+    f_mean = np.mean(f, axis=0)
+    f_p90 = np.percentile(f, 90, axis=0)
+
+    feats = []
+    for a, b, _ in V1_PLUS_PAIRS:
+        feats.append(float(f_mean[a] - f_mean[b]))
+        feats.append(float(f_p90[a] - f_p90[b]))
+
+    # Index curl relative to pinky+ring+middle (strongly separates ka vs ma)
+    idx_ratio_mean = float(f_mean[3] / (f_mean[0] + f_mean[1] + f_mean[2] + L1_SUM_FLOOR_PCT))
+    idx_ratio_p90 = float(f_p90[3] / (f_p90[0] + f_p90[1] + f_p90[2] + L1_SUM_FLOOR_PCT))
+    feats.extend([idx_ratio_mean, idx_ratio_p90])
+    return np.asarray(feats, dtype=np.float64)
+
+
 def _v2_scale_invariant_block(X):
     """
     Deployable single-window scale-invariant finger & wrist shape block (92 features).
@@ -264,8 +292,10 @@ def _v2_scale_invariant_block(X):
 def extract_features(window, despike=True, mode="v1_raw"):
     """
     Extract feature vector from a (T, 13) sensor window.
-    Default mode='v2' is drop-in compatible with live_predict.py:
-      extract_features(window_150x13, despike=bundle["despike"])
+    Modes:
+      - 'v1_raw'  : 180 features
+      - 'v1_plus' : 194 features (v1_raw + 14 inter-finger difference/ratio features)
+      - 'v2'      : 272 features (v1_raw + 92 scale-invariant features)
     """
     X = _clean_and_resample(window)
     if despike:
@@ -276,9 +306,10 @@ def extract_features(window, despike=True, mode="v1_raw"):
     v1 = _v1_raw_features(X)
     if mode == "v1_raw":
         out = v1
+    elif mode == "v1_plus":
+        out = np.concatenate([v1, _v1_plus_handshape_block(X)])
     elif mode == "v2":
-        v2 = _v2_scale_invariant_block(X)
-        out = np.concatenate([v1, v2])
+        out = np.concatenate([v1, _v2_scale_invariant_block(X)])
     else:
         raise ValueError(f"Unknown feature mode: {mode}")
 
@@ -329,6 +360,12 @@ def get_feature_names(mode="v1_raw"):
     names.extend(["fsum_mean", "fsum_std", "fsum_p90", "fsum_range", "corr_pitch_roll", "corr_fsum_gyro"])
 
     if mode == "v1_raw":
+        return names
+
+    if mode == "v1_plus":
+        for _, _, pname in V1_PLUS_PAIRS:
+            names.extend([f"plus_{pname}_mean", f"plus_{pname}_p90"])
+        names.extend(["plus_index_ratio_mean", "plus_index_ratio_p90"])
         return names
 
     for fn in FINGER_NAMES:

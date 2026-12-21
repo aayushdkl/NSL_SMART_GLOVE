@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Refined v1_raw Augmentation LOPO Benchmark + Error Diagnostics (NSL Smart Glove).
+Refined Augmentation LOPO Benchmark + Error Diagnostics (NSL Smart Glove).
 
 Compares 3 strict-LOPO pipelines + 2 zero-cost probability blends:
-  1. SoftVote_Clean          (no augmentation, 180-dim v1_raw)
+  1. SoftVote_Clean          (no augmentation)
   2. SoftVote_GlobalScale    (global hand-size scaling 0.35-1.15x + +/-12% finger jitter;
                               preserves inter-finger ratios so ka != ma)
   3. SoftVote_MildFingerAug  (1x global scale + 1x mild single-finger attenuation 0.30-0.60x,
@@ -12,7 +12,8 @@ Compares 3 strict-LOPO pipelines + 2 zero-cost probability blends:
   5. Blend_Clean_MildAug     (0.45 * Clean + 0.55 * MildFingerAug)
 
 Usage:
-  python3 benchmark_refine.py --save-best
+  python3 benchmark_refine.py --mode v1_plus --save-best
+  python3 benchmark_refine.py --mode v1_raw  --save-best
 """
 import argparse
 import inspect
@@ -28,10 +29,12 @@ from sklearn.ensemble import VotingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import LabelEncoder, StandardScaler
+from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 from nsl_features import COLS, extract_features
+
+_WARNED_SAMPLE_WEIGHT = False
 
 
 def make_logreg(c_val=0.5, max_iter=2000):
@@ -86,7 +89,7 @@ def aug_mild_finger(raw, rng):
     return W
 
 
-def load_dataset(dataset_dir, seed=42):
+def load_dataset(dataset_dir, mode="v1_plus", seed=42):
     rng = np.random.default_rng(seed)
     rows_meta = []
     X_clean, X_glob1, X_glob2, X_mild = [], [], [], []
@@ -113,10 +116,10 @@ def load_dataset(dataset_dir, seed=42):
                     continue
 
                 peak_bend = float(np.mean(np.percentile(np.clip(raw[:, :5], 0.0, 100.0), 95, axis=0)))
-                X_clean.append(extract_features(raw, despike=True, mode="v1_raw"))
-                X_glob1.append(extract_features(aug_global_scale(raw, rng), despike=True, mode="v1_raw"))
-                X_glob2.append(extract_features(aug_global_scale(raw, rng), despike=True, mode="v1_raw"))
-                X_mild.append(extract_features(aug_mild_finger(raw, rng), despike=True, mode="v1_raw"))
+                X_clean.append(extract_features(raw, despike=True, mode=mode))
+                X_glob1.append(extract_features(aug_global_scale(raw, rng), despike=True, mode=mode))
+                X_glob2.append(extract_features(aug_global_scale(raw, rng), despike=True, mode=mode))
+                X_mild.append(extract_features(aug_mild_finger(raw, rng), despike=True, mode=mode))
 
                 rows_meta.append({"path": fpath, "sign": sign, "person": person, "peak_bend_5f": peak_bend})
                 raw_stats.append(np.concatenate([raw.mean(axis=0), np.percentile(raw, 90, axis=0)]))
@@ -127,40 +130,50 @@ def load_dataset(dataset_dir, seed=42):
     X_glob2 = np.vstack(X_glob2).astype(np.float32)
     X_mild = np.vstack(X_mild).astype(np.float32)
     raw_stats = np.vstack(raw_stats).astype(np.float32)
-    print(f"Loaded {len(meta)} files | {meta['person'].nunique()} people | {meta['sign'].nunique()} signs | v1_raw={X_clean.shape[1]} feats")
+    print(f"Loaded {len(meta)} files | {meta['person'].nunique()} people | "
+          f"{meta['sign'].nunique()} signs | {mode}={X_clean.shape[1]} feats")
     return meta, X_clean, X_glob1, X_glob2, X_mild, raw_stats
 
 
 def fit_with_optional_weight(clf, X, y, sample_weight=None):
+    global _WARNED_SAMPLE_WEIGHT
     if sample_weight is not None:
         try:
             clf.fit(X, y, clf__sample_weight=sample_weight)
             return clf
-        except Exception:
-            pass
+        except Exception as e:
+            if not _WARNED_SAMPLE_WEIGHT:
+                print(f"  [WARN] clf__sample_weight not supported ({e}); falling back to unweighted fit.")
+                _WARNED_SAMPLE_WEIGHT = True
     clf.fit(X, y)
     return clf
 
 
-def run_lopo(name, X_clean, aug_list, aug_weight, y, people, n_classes, seed=42):
+def run_lopo(name, X_clean, aug_list, aug_weight, y_str, people, classes, seed=42):
     t0 = time.time()
-    oof = np.zeros((len(y), n_classes), dtype=np.float32)
+    cls_to_idx = {c: i for i, c in enumerate(classes)}
+    oof = np.zeros((len(y_str), len(classes)), dtype=np.float32)
+
     for p in sorted(np.unique(people)):
         te_idx = np.flatnonzero(people == p)
         tr = people != p
         if aug_list:
             X_tr = np.vstack([X_clean[tr]] + [xa[tr] for xa in aug_list])
-            y_tr = np.concatenate([y[tr]] * (1 + len(aug_list)))
+            y_tr = np.concatenate([y_str[tr]] * (1 + len(aug_list)))
             n_c = int(tr.sum())
             sw = np.concatenate([
                 np.ones(n_c, dtype=np.float32),
                 np.full(n_c * len(aug_list), float(aug_weight), dtype=np.float32),
             ])
         else:
-            X_tr, y_tr, sw = X_clean[tr], y[tr], None
+            X_tr, y_tr, sw = X_clean[tr], y_str[tr], None
+
         clf = make_softvote(seed=seed)
         fit_with_optional_weight(clf, X_tr, y_tr, sw)
-        oof[np.ix_(te_idx, clf.classes_)] = clf.predict_proba(X_clean[te_idx])
+        probs = clf.predict_proba(X_clean[te_idx])
+        col_idx = [cls_to_idx[c] for c in clf.classes_]
+        oof[np.ix_(te_idx, col_idx)] = probs
+
     print(f"  [{name}] done in {time.time() - t0:.1f}s")
     return oof
 
@@ -175,16 +188,16 @@ def bootstrap_ci(values, n_boot=2000, seed=42):
     return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
 
 
-def evaluate_oof(name, probs, y_true, meta):
+def evaluate_oof(name, probs, y_idx, meta):
     preds = np.argmax(probs, axis=1)
-    acc = float(accuracy_score(y_true, preds))
-    mf1 = float(f1_score(y_true, preds, average="macro", zero_division=0))
+    acc = float(accuracy_score(y_idx, preds))
+    mf1 = float(f1_score(y_idx, preds, average="macro", zero_division=0))
     per_p = []
     for person, idx in meta.groupby("person").groups.items():
         idx = np.asarray(idx)
         per_p.append({
             "person": person,
-            "acc": float(accuracy_score(y_true[idx], preds[idx])),
+            "acc": float(accuracy_score(y_idx[idx], preds[idx])),
             "mean5f_bend": float(meta.iloc[idx]["peak_bend_5f"].mean()),
         })
     pdf = pd.DataFrame(per_p).sort_values("acc")
@@ -206,9 +219,9 @@ def evaluate_oof(name, probs, y_true, meta):
     }, pdf
 
 
-def print_diagnostics(best_name, probs, y_true, classes, meta, raw_stats):
+def print_diagnostics(best_name, probs, y_idx, classes, meta, raw_stats):
     preds = np.argmax(probs, axis=1)
-    cm = confusion_matrix(y_true, preds, labels=np.arange(len(classes)))
+    cm = confusion_matrix(y_idx, preds, labels=np.arange(len(classes)))
     pairs = []
     for i in range(len(classes)):
         for j in range(len(classes)):
@@ -229,7 +242,7 @@ def print_diagnostics(best_name, probs, y_true, classes, meta, raw_stats):
         mask = (meta["person"].values == target_p)
         if not mask.any():
             continue
-        yt, yp = y_true[mask], preds[mask]
+        yt, yp = y_idx[mask], preds[mask]
         errs = {}
         for t, p in zip(yt, yp):
             if t != p:
@@ -260,28 +273,47 @@ def print_diagnostics(best_name, probs, y_true, classes, meta, raw_stats):
         print(df_km.to_string(index=False))
 
 
+def fit_full_pipeline(kind, X_clean, X_glob1, X_glob2, X_mild, y_str, aug_weight, seed):
+    clf = make_softvote(seed=seed)
+    if kind == "SoftVote_Clean":
+        return fit_with_optional_weight(clf, X_clean, y_str, None)
+    if kind == "SoftVote_GlobalScale":
+        X_full = np.vstack([X_clean, X_glob1, X_glob2])
+        y_full = np.concatenate([y_str, y_str, y_str])
+        sw = np.concatenate([np.ones(len(y_str)), np.full(2 * len(y_str), float(aug_weight))])
+        return fit_with_optional_weight(clf, X_full, y_full, sw)
+    X_full = np.vstack([X_clean, X_glob1, X_mild])
+    y_full = np.concatenate([y_str, y_str, y_str])
+    sw = np.concatenate([np.ones(len(y_str)), np.full(2 * len(y_str), float(aug_weight))])
+    return fit_with_optional_weight(clf, X_full, y_full, sw)
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Refined v1_raw augmentation LOPO benchmark + diagnostics")
+    ap = argparse.ArgumentParser(description="Refined augmentation LOPO benchmark + diagnostics")
     ap.add_argument("--dataset", default="dataset")
+    ap.add_argument("--mode", choices=["v1_raw", "v1_plus", "v2"], default="v1_plus",
+                    help="Feature mode from nsl_features.py")
     ap.add_argument("--out-dir", default="upgrade_refine_out")
     ap.add_argument("--models-dir", default="models")
     ap.add_argument("--aug-weight", type=float, default=0.5, help="Sample weight for augmented copies vs 1.0 clean")
-    ap.add_argument("--save-best", action="store_true", help="Save winning single-pipeline model to models/nsl_model.joblib")
+    ap.add_argument("--save-best", action="store_true", help="Save overall winning model (including blends) to models/nsl_model.joblib")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
-    meta, X_clean, X_glob1, X_glob2, X_mild, raw_stats = load_dataset(args.dataset, seed=args.seed)
-    le = LabelEncoder()
-    y = le.fit_transform(meta["sign"].values)
-    classes = list(le.classes_)
+    meta, X_clean, X_glob1, X_glob2, X_mild, raw_stats = load_dataset(
+        args.dataset, mode=args.mode, seed=args.seed
+    )
+    y_str = meta["sign"].values.astype(str)
+    classes = sorted(np.unique(y_str).tolist())
+    cls_to_idx = {c: i for i, c in enumerate(classes)}
+    y_idx = np.array([cls_to_idx[c] for c in y_str], dtype=int)
     people = meta["person"].values
-    n_classes = len(classes)
 
     print("\nRunning strict LOPO (zero test leakage)...")
-    oof_clean = run_lopo("SoftVote_Clean", X_clean, [], 1.0, y, people, n_classes, seed=args.seed)
-    oof_glob = run_lopo("SoftVote_GlobalScale", X_clean, [X_glob1, X_glob2], args.aug_weight, y, people, n_classes, seed=args.seed)
-    oof_mild = run_lopo("SoftVote_MildFingerAug", X_clean, [X_glob1, X_mild], args.aug_weight, y, people, n_classes, seed=args.seed)
+    oof_clean = run_lopo("SoftVote_Clean", X_clean, [], 1.0, y_str, people, classes, seed=args.seed)
+    oof_glob = run_lopo("SoftVote_GlobalScale", X_clean, [X_glob1, X_glob2], args.aug_weight, y_str, people, classes, seed=args.seed)
+    oof_mild = run_lopo("SoftVote_MildFingerAug", X_clean, [X_glob1, X_mild], args.aug_weight, y_str, people, classes, seed=args.seed)
 
     oof_dict = {
         "SoftVote_Clean": oof_clean,
@@ -293,13 +325,13 @@ def main():
 
     summaries, person_dfs = [], {}
     for mname, oof in oof_dict.items():
-        s, pdf = evaluate_oof(mname, oof, y, meta)
+        s, pdf = evaluate_oof(mname, oof, y_idx, meta)
         summaries.append(s)
         person_dfs[mname] = pdf
 
     sum_df = pd.DataFrame(summaries).sort_values("LOPO_macroF1", ascending=False).reset_index(drop=True)
     print("\n" + "=" * 96)
-    print("LOPO RESULTS: REFINED AUGMENTATION & BLENDS (v1_raw, 180 features)")
+    print(f"LOPO RESULTS: REFINED AUGMENTATION & BLENDS ({args.mode}, {X_clean.shape[1]} features)")
     print("=" * 96)
     print(sum_df.to_string(index=False))
 
@@ -320,7 +352,7 @@ def main():
         for mname in ("SoftVote_Clean", "SoftVote_GlobalScale", "SoftVote_MildFingerAug", best_name):
             if mname not in row:
                 preds = np.argmax(oof_dict[mname], axis=1)
-                row[mname] = round(float(f1_score(y == ci, preds == ci, zero_division=0)), 3)
+                row[mname] = round(float(f1_score(y_idx == ci, preds == ci, zero_division=0)), 3)
         sign_rows.append(row)
     sign_df = pd.DataFrame(sign_rows).sort_values(best_name)
     print("\n" + "=" * 96)
@@ -328,7 +360,7 @@ def main():
     print("=" * 96)
     print(sign_df.head(10).to_string(index=False))
 
-    print_diagnostics(best_name, oof_dict[best_name], y, classes, meta, raw_stats)
+    print_diagnostics(best_name, oof_dict[best_name], y_idx, classes, meta, raw_stats)
 
     sum_df.to_csv(os.path.join(args.out_dir, "comparison_summary.csv"), index=False)
     comp.to_csv(os.path.join(args.out_dir, "per_person_comparison.csv"))
@@ -336,36 +368,38 @@ def main():
     print(f"\nSaved results to ./{args.out_dir}/")
 
     if args.save_best:
-        single_df = sum_df[~sum_df["model"].str.startswith("Blend_")].reset_index(drop=True)
-        win = single_df.iloc[0]["model"]
-        win_f1 = float(single_df.iloc[0]["LOPO_macroF1"])
+        win = best_name
+        win_f1 = float(sum_df.iloc[0]["LOPO_macroF1"])
         os.makedirs(args.models_dir, exist_ok=True)
-        clf = make_softvote(seed=args.seed)
-        if win == "SoftVote_Clean":
-            fit_with_optional_weight(clf, X_clean, y, None)
-        elif win == "SoftVote_GlobalScale":
-            X_full = np.vstack([X_clean, X_glob1, X_glob2])
-            y_full = np.concatenate([y, y, y])
-            sw = np.concatenate([np.ones(len(y)), np.full(2 * len(y), float(args.aug_weight))])
-            fit_with_optional_weight(clf, X_full, y_full, sw)
-        else:
-            X_full = np.vstack([X_clean, X_glob1, X_mild])
-            y_full = np.concatenate([y, y, y])
-            sw = np.concatenate([np.ones(len(y)), np.full(2 * len(y), float(args.aug_weight))])
-            fit_with_optional_weight(clf, X_full, y_full, sw)
 
-        bundle_path = os.path.join(args.models_dir, "nsl_model.joblib")
-        joblib.dump({
-            "model": clf,
+        bundle = {
             "model_name": win,
             "classes": classes,
             "lopo_macro_f1": win_f1,
-            "lopo_per_person_mean": float(single_df.iloc[0]["per_person_mean"]),
+            "lopo_per_person_mean": float(sum_df.iloc[0]["per_person_mean"]),
             "despike": True,
-            "feature_mode": "v1_raw",
+            "feature_mode": args.mode,
             "n_features": int(X_clean.shape[1]),
-        }, bundle_path)
-        print(f"Saved {bundle_path} ({win}, 180 features, macro-F1={win_f1:.4f})")
+        }
+
+        if win == "Blend_Clean_Global":
+            m_clean = fit_full_pipeline("SoftVote_Clean", X_clean, X_glob1, X_glob2, X_mild, y_str, args.aug_weight, args.seed)
+            m_glob = fit_full_pipeline("SoftVote_GlobalScale", X_clean, X_glob1, X_glob2, X_mild, y_str, args.aug_weight, args.seed)
+            bundle["model"] = m_glob
+            bundle["blend_models"] = [m_clean, m_glob]
+            bundle["blend_weights"] = [0.45, 0.55]
+        elif win == "Blend_Clean_MildAug":
+            m_clean = fit_full_pipeline("SoftVote_Clean", X_clean, X_glob1, X_glob2, X_mild, y_str, args.aug_weight, args.seed)
+            m_mild = fit_full_pipeline("SoftVote_MildFingerAug", X_clean, X_glob1, X_glob2, X_mild, y_str, args.aug_weight, args.seed)
+            bundle["model"] = m_mild
+            bundle["blend_models"] = [m_clean, m_mild]
+            bundle["blend_weights"] = [0.45, 0.55]
+        else:
+            bundle["model"] = fit_full_pipeline(win, X_clean, X_glob1, X_glob2, X_mild, y_str, args.aug_weight, args.seed)
+
+        bundle_path = os.path.join(args.models_dir, "nsl_model.joblib")
+        joblib.dump(bundle, bundle_path)
+        print(f"Saved {bundle_path} ({win}, {args.mode}={X_clean.shape[1]} features, macro-F1={win_f1:.4f})")
 
 
 if __name__ == "__main__":
