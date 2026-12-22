@@ -1,16 +1,16 @@
 true,pred,n,pct_of_true,main_people
-ma,ka,23,0.1,"Biraj(6), Riman(6), Nishant(5)"
-ka,ma,20,0.08547008547008547,"Krishna(6), Sudarshan(5), Dipesh(2)"
-pahad,idle,12,0.05172413793103448,"Biraj(10), Alin(1), Darshan(1)"
-buwa,khanchhu,12,0.05217391304347826,"Riman(8), PujanV2(4)"
-khusi,ka,11,0.047619047619047616,"Riman(8), ashim(2), Niroj(1)"
-khusi,khanchhu,10,0.04329004329004329,rupa(10)
-bakulla,sombar,10,0.0423728813559322,"Alin(6), ashim(4)"
-ka,cha,10,0.042735042735042736,rupa(10)
-ja,cha,10,0.045454545454545456,rupa(10)
-ma,khusi,9,0.0391304347826087,"PujanV2(6), Riman(3)"
-bakulla,cha,7,0.029661016949152543,rupa(7)
-baliyo,aap,7,0.030042918454935622,Pratik(7)
-baliyo,sombar,6,0.02575107296137339,"PujanV2(5), Swastika(1)"
-ball,pahad,5,0.02145922746781116,"rupa(4), ashim(1)"
-ma,idle,5,0.021739130434782608,"Pratik(2), Nigah(1), PujanV2(1)"
+ma,ka,23,0.08363636363636363,"Biraj(6), Riman(6), Nishant(5)"
+ka,ma,19,0.06934306569343066,"Krishna(6), Sudarshan(5), Yogesh(2)"
+pahad,idle,13,0.04693140794223827,"Biraj(10), Alin(1), Darshan(1)"
+ma,khusi,11,0.04,"PujanV2(6), Riman(4), Surendra(1)"
+ja,cha,10,0.038461538461538464,rupa(10)
+khusi,khanchhu,9,0.033210332103321034,rupa(9)
+buwa,khanchhu,9,0.03272727272727273,"Riman(8), abishek(1)"
+buwa,sombar,7,0.025454545454545455,PujanV2(7)
+baliyo,sombar,7,0.025454545454545455,PujanV2(7)
+bakulla,sombar,6,0.021660649819494584,Alin(6)
+bakulla,idle,6,0.021660649819494584,"rupa(5), ashim(1)"
+khusi,ka,6,0.02214022140221402,"Riman(5), Niroj(1)"
+ka,khanchhu,6,0.021897810218978103,"rupa(4), Pratik(1), PujanV2(1)"
+baliyo,aap,5,0.01818181818181818,"Pratik(4), Surendra(1)"
+ma,idle,5,0.01818181818181818,"Pratik(2), Nigah(1), NirojV2(1)"
