@@ -1180,3 +1180,127 @@
 2026-12-22T15:00:04  session 20261222_150004 subject S32 fw glove-fw-2
 2026-12-22T15:07:51  z: HEALTH_FAIL:index(1.24g) thumb(1.19g)
 2026-12-22T15:08:08  non-CSV line while recording: 'WARN:FS_FIXED,index'
+2026-12-22T15:51:11  session 20261222_155111 subject S33 fw glove-fw-2
+2026-12-22T15:52:49  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-22T15:59:58  non-CSV line while recording: 'WARN:I2C_FAIL,wrist,15'
+2026-12-22T16:00:21  non-CSV line while recording: 'WARN:I2C_FAIL,wrist,35'
+2026-12-22T16:00:28  diagnostics requested
+2026-12-22T16:00:44  diagnostics requested
+2026-12-22T16:01:13  z: HEALTH_FAIL:index(0.00g)
+2026-12-22T16:01:15  z: HEALTH_FAIL:index(0.00g)
+2026-12-22T16:01:15  hardware fault: re-zero health check failed 3 times
+2026-12-22T16:02:48  connected /dev/ttyUSB1
+2026-12-22T16:03:15  cal step 2 REJECTED (1): pinky: gyroLsb=32.8 (want 16.4, the +/-2000 dps range); index: gyroLsb=10.4 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=92.6,-140.6,-88.2,-151.2,-20.9;gyroLsb=32.8,16.4,16.4,10.4,16.4,16.4
+2026-12-22T16:03:44  cal step 4 REJECTED (1): thumb: fist range 30 deg (want >= 60); curl tighter | STEP4_OK:closeAngles=132.9,160.8,180.3,176.5,29.8
+2026-12-22T16:04:15  session 20261222_160415 subject S33 fw glove-fw-2
+2026-12-23T08:27:34  connected /dev/ttyUSB0
+2026-12-23T08:28:48  cal step 2 REJECTED (1): ring: gyroLsb=32.8 (want 16.4, the +/-2000 dps range); middle: gyroLsb=21.5 (want 16.4, the +/-2000 dps range); index: gyroLsb=32.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=11.4,-47.9,3.4,165.1,24.1;gyroLsb=16.4,32.8,21.5,32.8,16.4,16.4
+2026-12-23T08:28:58  cal step 2 REJECTED (2): index: gyroLsb=32.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=15.5,-44.6,7.7,167.6,16.4;gyroLsb=16.4,16.4,16.4,32.8,16.4,16.4
+2026-12-23T08:29:25  session 20261223_082925 subject S33 fw glove-fw-2
+2026-12-23T10:20:03  connected /dev/ttyUSB0
+2026-12-23T10:21:10  S: HEALTH_FAIL:ring(1.18g)
+2026-12-23T10:21:13  session 20261223_102113 subject S34 fw glove-fw-2
+2026-12-23T10:22:42  z: HEALTH_FAIL:pinky(0.29g)
+2026-12-23T10:23:06  z: HEALTH_FAIL:middle(1.46g) index(1.37g)
+2026-12-23T10:23:39  z: HEALTH_FAIL:ring(0.68g)
+2026-12-23T10:24:22  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T10:30:02  z: HEALTH_FAIL:pinky(0.49g) middle(0.82g) index(0.71g)
+2026-12-23T10:30:10  z: HEALTH_FAIL:middle(1.37g)
+2026-12-23T10:31:28  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T10:32:25  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T10:33:53  non-CSV line while recording: 'WARN:FS_FIXED,thumb'
+2026-12-23T10:34:15  non-CSV line while recording: 'WARN:FS_FIXED,index'
+2026-12-23T10:34:21  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T10:34:24  diagnostics requested
+2026-12-23T10:37:52  recording stalled at 75/150
+2026-12-23T10:38:11  z: HEALTH_FAIL:middle(0.80g)
+2026-12-23T10:38:50  z: HEALTH_FAIL:ring(0.60g) middle(0.69g) index(0.67g) thumb(1.39g)
+2026-12-23T10:39:16  z: HEALTH_FAIL:ring(0.80g)
+2026-12-23T10:46:54  connected /dev/ttyUSB0
+2026-12-23T10:48:26  session 20261223_104826 subject S35 fw glove-fw-2
+2026-12-23T10:50:15  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T10:50:24  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T10:51:03  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T10:52:49  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T10:56:39  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T11:01:51  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T11:01:58  non-CSV line while recording: 'WARN:FS_FIXED,middle'
+2026-12-23T11:02:13  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T11:02:16  diagnostics requested
+2026-12-23T11:02:34  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T11:02:37  diagnostics requested
+2026-12-23T11:03:34  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T11:06:33  recording stalled at 67/150
+2026-12-23T11:09:16  cal step 2 REJECTED (1): pinky: gyroLsb=12.3 (want 16.4, the +/-2000 dps range); index: gyroLsb=65.5 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=65.5 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=93.7,161.5,-87.8,-124.7,-17.3;gyroLsb=12.3,16.4,16.4,65.5,65.5,16.4
+2026-12-23T11:09:39  cal step 2 REJECTED (2): pinky: gyroLsb=12.3 (want 16.4, the +/-2000 dps range); index: gyroLsb=65.5 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=65.5 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=87.6,157.8,-90.1,-126.7,-0.4;gyroLsb=12.3,16.4,16.4,65.5,65.5,16.4
+2026-12-23T11:10:07  cal step 2 REJECTED (3): pinky: gyroLsb=12.3 (want 16.4, the +/-2000 dps range); index: gyroLsb=65.5 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=65.5 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=110.3,-179.6,-66.4,-98.6,14.4;gyroLsb=12.3,16.4,16.4,65.5,65.5,16.4
+2026-12-23T11:10:20  cal step 2 REJECTED (1): pinky: gyroLsb=12.3 (want 16.4, the +/-2000 dps range); index: gyroLsb=65.5 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=65.5 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=105.9,172.3,-78.9,-115.7,2.2;gyroLsb=12.3,16.4,16.4,65.5,65.5,16.4
+2026-12-23T11:10:43  cal step 2 REJECTED (2): pinky: gyroLsb=12.3 (want 16.4, the +/-2000 dps range); index: gyroLsb=65.5 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=65.5 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=99.8,170.4,-78.0,-112.5,8.7;gyroLsb=12.3,16.4,16.4,65.5,65.5,16.4
+2026-12-23T11:11:07  cal step 2 REJECTED (3): pinky: gyroLsb=12.3 (want 16.4, the +/-2000 dps range); index: gyroLsb=65.5 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=65.5 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=107.9,174.3,-74.9,-109.7,1.3;gyroLsb=12.3,16.4,16.4,65.5,65.5,16.4
+2026-12-23T11:11:23  cal step 2 REJECTED (1): pinky: gyroLsb=12.3 (want 16.4, the +/-2000 dps range); index: gyroLsb=65.5 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=65.5 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=116.0,-177.5,-64.8,-98.1,12.7;gyroLsb=12.3,16.4,16.4,65.5,65.5,16.4
+2026-12-23T11:11:48  cal step 2 REJECTED (2): pinky: gyroLsb=12.3 (want 16.4, the +/-2000 dps range); index: gyroLsb=65.5 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=65.5 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=114.9,-176.5,-67.2,-101.9,10.0;gyroLsb=12.3,16.4,16.4,65.5,65.5,16.4
+2026-12-23T11:12:08  cal step 2 REJECTED (3): pinky: gyroLsb=12.3 (want 16.4, the +/-2000 dps range); index: gyroLsb=65.5 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=65.5 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=106.2,169.7,-79.3,-112.1,7.2;gyroLsb=12.3,16.4,16.4,65.5,65.5,16.4
+2026-12-23T11:12:47  connected /dev/ttyUSB1
+2026-12-23T11:13:08  cal step 2 REJECTED (1): ring: gyroLsb=11.4 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=24.6 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=59.6,89.9,-31.1,-104.4,-3.4;gyroLsb=16.4,11.4,16.4,16.4,24.6,16.4
+2026-12-23T11:13:46  cal step 4 REJECTED (1): thumb: fist range 33 deg (want >= 60); curl tighter | STEP4_OK:closeAngles=159.0,191.0,192.6,185.7,33.3
+2026-12-23T11:14:01  session 20261223_111401 subject S36 fw glove-fw-2
+2026-12-23T11:18:32  z: HEALTH_FAIL:ring(1.88g) middle(1.39g) wrist(1.25g)
+2026-12-23T11:19:32  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T11:23:50  non-CSV line while recording: 'WARN:I2C_FAIL,ring,23'
+2026-12-23T11:27:03  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T11:27:19  non-CSV line while recording: 'WARN:I2C_FAIL,wrist,47'
+2026-12-23T11:27:36  z: HEALTH_FAIL:pinky(0.00g) ring(0.00g) middle(0.00g) index(0.00g) thumb(0.00g) wrist(0.00g)
+2026-12-23T11:27:39  z: HEALTH_FAIL:pinky(0.00g) ring(0.00g) middle(0.00g) index(0.00g) thumb(0.00g) wrist(0.00g)
+2026-12-23T11:27:40  z: HEALTH_FAIL:pinky(0.00g) ring(0.00g) middle(0.00g) index(0.00g) thumb(0.00g) wrist(0.00g)
+2026-12-23T11:27:40  hardware fault: re-zero health check failed 3 times
+2026-12-23T11:28:34  connected /dev/ttyUSB0
+2026-12-23T11:28:59  cal step 2 REJECTED (1): ring: gyroLsb=10.6 (want 16.4, the +/-2000 dps range); middle: gyroLsb=32.8 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=32.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=-60.5,163.5,37.2,-5.2,8.8;gyroLsb=16.4,10.6,32.8,16.4,32.8,16.4
+2026-12-23T11:30:18  cal step 2 REJECTED (2): ring: gyroLsb=32.8 (want 16.4, the +/-2000 dps range); middle: gyroLsb=24.3 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=-62.7,158.8,33.4,-8.5,1.2;gyroLsb=16.4,32.8,24.3,16.4,16.4,16.4
+2026-12-23T11:30:28  cal step 2 REJECTED (3): ring: gyroLsb=32.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=-61.6,160.6,35.5,-4.7,3.5;gyroLsb=16.4,32.8,16.4,16.4,16.4,16.4
+2026-12-23T11:30:39  cal step 2 REJECTED (1): index: gyroLsb=11.4 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=-63.1,158.1,32.3,-10.4,1.7;gyroLsb=16.4,16.4,16.4,11.4,16.4,16.4
+2026-12-23T11:30:54  connected /dev/ttyUSB1
+2026-12-23T11:31:27  cal step 4 REJECTED (1): thumb: fist range 31 deg (want >= 60); curl tighter | STEP4_OK:closeAngles=143.3,168.1,170.6,174.5,30.8
+2026-12-23T11:31:38  session 20261223_113138 subject S36 fw glove-fw-2
+2026-12-23T11:33:31  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T11:39:12  non-CSV line while recording: 'WARN:FS_FIXED,wrist'
+2026-12-23T15:23:54  connected /dev/ttyUSB0
+2026-12-23T15:24:21  connected /dev/ttyUSB1
+2026-12-23T15:27:05  cal step 2 REJECTED (1): middle: gyroLsb=11.2 (want 16.4, the +/-2000 dps range); thumb: gyroLsb=20.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=4.4,-58.4,-26.9,-149.2,0.1;gyroLsb=16.4,16.4,11.2,16.4,20.8,16.4
+2026-12-23T15:27:14  cal step 2 REJECTED (2): index: gyroLsb=32.8 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=3.6,-60.2,-29.8,-152.5,-3.0;gyroLsb=16.4,16.4,16.4,32.8,16.4,16.4
+2026-12-23T15:27:40  session 20261223_152740 subject S37 fw glove-fw-2
+2026-12-23T15:29:00  non-CSV line while recording: 'WARN:FS_FIXED,pinky'
+2026-12-23T15:31:17  hardware fault: re-zero health check failed 3 times
+2026-12-23T15:31:31  cal step 1 timed out (1/2)
+2026-12-23T15:31:57  cal step 1 timed out (2/2)
+2026-12-23T15:31:57  link error: LinkLost: calibration step 1 timed out 2 times
+2026-12-23T15:31:59  connected /dev/ttyUSB1
+2026-12-23T15:32:13  cal step 1 timed out (1/2)
+2026-12-23T15:32:32  connected /dev/ttyUSB0
+2026-12-23T15:32:53  cal step 2 REJECTED (1): thumb: gyroLsb=10.3 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=-29.8,147.1,25.9,-106.7,25.3;gyroLsb=16.4,16.4,16.4,16.4,10.3,16.4
+2026-12-23T15:33:03  cal step 2 REJECTED (2): pinky: gyroLsb=12.1 (want 16.4, the +/-2000 dps range); middle: gyroLsb=22.2 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=-29.4,147.7,26.4,-108.0,14.6;gyroLsb=12.1,16.4,22.2,16.4,16.4,16.4
+2026-12-23T15:33:12  cal step 2 REJECTED (3): pinky: gyroLsb=20.6 (want 16.4, the +/-2000 dps range) | STEP2_OK:yawDeg=-30.7,147.6,24.9,-110.9,22.3;gyroLsb=20.6,16.4,16.4,16.4,16.4,16.4
+2026-12-23T15:33:18  unexpected line during cal step 2: "Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled."
+2026-12-23T15:33:18  unexpected line during cal step 2: 'Core  1 register dump:'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'PC      : 0x400f61ec  PS      : 0x00060733  A0      : 0x800f65d9  A1      : 0x3ffb1ba0'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'A2      : 0x3ffb8e60  A3      : 0x3ffb8f60  A4      : 0x3ffb9290  A5      : 0x000000cb'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'A6      : 0x3ffb9298  A7      : 0x000000cb  A8      : 0x000000fb  A9      : 0x00000000'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'A10     : 0x3ff53000  A11     : 0x6001301c  A12     : 0x62b30d82  A13     : 0x0000545c'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'A14     : 0x9e59c914  A15     : 0x9e5a1d70  SAR     : 0x00000000  EXCCAUSE: 0x0000001c'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'EXCVADDR: 0x9e5a1d70  LBEG    : 0x40084dc4  LEND    : 0x40084de0  LCOUNT  : 0x00000000'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'Backtrace: 0x400f61e9:0x3ffb1ba0 0x400f65d6:0x3ffb1be0 0x400f67be:0x3ffb1c10 0x400f6881:0x3ffb1c40 0x400f73bd:0x3ffb1c60 0x400d5d96:0x3ffb1cf0 0x400d465e:0x3ffb1d20 0x400d29f2:0x3ffb1d50 0x400d2a67:0x3ffb1d70 0x400d329f:0x3ffb1dc0 0x400d401e:0x3ffb2050 0x400d8860:0x3ffb2130 0x400884e9:0x3ffb2150'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'ELF file SHA256: 4fa7c52f7'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'Rebooting...'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'ets Jul 29 2019 12:21:46'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'configsip: 0, SPIWP:0xee'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'mode:DIO, clock div:1'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'load:0x3fff0030,len:4876'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'ho 0 tail 12 room 4'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'load:0x40078000,len:16560'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'load:0x40080400,len:3500'
+2026-12-23T15:33:18  unexpected line during cal step 2: 'entry 0x400805b4'
+2026-12-23T15:33:19  unexpected line during cal step 2: 'CAL_MODE'
+2026-12-23T15:33:29  cal step 2 timed out (1/2)
+2026-12-23T15:33:42  connected /dev/ttyUSB0
+2026-12-23T15:34:16  session 20261223_153416 subject S37 fw glove-fw-2
